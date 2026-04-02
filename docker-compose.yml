@@ -1,0 +1,64 @@
+
+version: "3.9"
+services:
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      JWT_SECRET: secret
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 60
+    depends_on:
+      - auth-service
+      - user-service
+      - chat-service
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: auth-service/Dockerfile
+    environment:
+      JWT_SECRET: secret
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 60
+      AUTH_DB_HOST: host.docker.internal
+      AUTH_DB_PORT: 5432
+      AUTH_DB_NAME: spring_microservice
+      AUTH_DB_USER: postgres
+      AUTH_DB_PASSWORD: postgres
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    expose:
+      - "8001"
+
+  user-service:
+    build:
+      context: .
+      dockerfile: user-service/Dockerfile
+    environment:
+      JWT_SECRET: secret
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 60
+      USER_DB_HOST: host.docker.internal
+      USER_DB_PORT: 5432
+      USER_DB_NAME: spring_microservice
+      USER_DB_USER: postgres
+      USER_DB_PASSWORD: postgres
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    expose:
+      - "8002"
+
+  chat-service:
+    build:
+      context: .
+      dockerfile: chat-service/Dockerfile
+    environment:
+      JWT_SECRET: secret
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 60
+    expose:
+      - "8003"

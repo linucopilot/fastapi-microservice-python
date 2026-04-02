@@ -1,0 +1,7 @@
+<mapper namespace="AuthMapper">
+    <select id="selectUserByUsername">
+        SELECT username, password
+        FROM users
+        WHERE username = #{username}
+    </select>
+</mapper>
