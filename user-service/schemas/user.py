@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
 
+
 class UserListRequest(BaseModel):
     username: str | None = None
     email: str | None = None
