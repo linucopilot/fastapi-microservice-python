@@ -8,6 +8,12 @@ from schemas.chat import ChatRequest
 
 
 class ChatService:
+    def welcome(self) -> dict:
+        return {
+            "message": "Welcome to chat-service",
+            "service": "chat-service",
+        }
+
     def get_client(self) -> OpenAI:
         api_key = os.getenv("OPENAI_API_KEY")
         if not api_key:

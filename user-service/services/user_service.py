@@ -2,7 +2,7 @@ from fastapi import HTTPException
 
 from models.user import UserDetail, UserListItem, UserListResponse
 from repositories import UserRepository
-from schemas.user import UserListRequest, UserRequest
+from schemas.user_schemas import UserListRequest, UserRequest
 
 
 class UserService:

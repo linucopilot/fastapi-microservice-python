@@ -1,10 +1,10 @@
 from fastapi import APIRouter, Depends
 
 from core.dependencies import get_user_service, require_current_user
-from schemas.user import UserListRequest, UserRequest
+from schemas.user_schemas import UserListRequest, UserRequest
 from services.user_service import UserService
 
-router = APIRouter(prefix="/users", tags=["users"])
+router = APIRouter(tags=["users"])
 
 
 @router.post("/selectUser")

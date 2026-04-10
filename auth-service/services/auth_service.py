@@ -2,7 +2,7 @@ from fastapi import HTTPException
 
 from models.auth import AuthenticatedUser, LoginResponse
 from repositories import AuthRepository
-from schemas.auth import LoginRequest
+from schemas.auth_schemas import LoginRequest
 
 
 class AuthService:

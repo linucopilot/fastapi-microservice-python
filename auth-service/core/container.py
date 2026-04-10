@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from api.routes.auth import router as auth_router
+from api.auth_api import router as auth_router
 from core.common import common_lib
 from core.database import create_auth_repository
 from services.auth_service import AuthService

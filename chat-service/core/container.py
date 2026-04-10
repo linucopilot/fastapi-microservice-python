@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from api.routes.chat import router as chat_router
+from api.chart_api import router as chat_router
 from services.chat_service import ChatService
 
 

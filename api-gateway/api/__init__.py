@@ -1,3 +1,3 @@
-from api.routes.gateway import router
+from api.gateway_api import router
 
 __all__ = ["router"]

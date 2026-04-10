@@ -1,3 +1,3 @@
-from api.routes.users import router
+from api.user_api import router
 
 __all__ = ["router"]

@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from api.routes.gateway import router as gateway_router
+from api.gateway_api import router as gateway_router
 from services.gateway_service import GatewayService
 
 

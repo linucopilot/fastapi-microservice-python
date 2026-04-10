@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from api.routes.users import router as user_router
+from api.user_api import router as user_router
 from core.common import common_lib
 from core.database import create_user_repository
 from services.user_service import UserService
