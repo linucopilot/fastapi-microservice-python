@@ -2,8 +2,11 @@ import httpx
 from fastapi import HTTPException, Request
 from fastapi.responses import Response
 
+from core.common import common_lib
 from core.config import EXCLUDED_RESPONSE_HEADERS, ROUTES
 from models.route import RouteDefinition, RouteInfo
+
+ApiResponse = common_lib.ApiResponse
 
 
 class GatewayService:
@@ -51,8 +54,8 @@ class GatewayService:
             media_type=downstream_response.headers.get("content-type"),
         )
 
-    def list_routes(self) -> list[dict]:
-        return [
+    def list_routes(self) -> dict:
+        routes = [
             RouteInfo(
                 id=route.route_id,
                 path_prefix=route.path_prefix,
@@ -61,6 +64,10 @@ class GatewayService:
             ).model_dump()
             for route in ROUTES
         ]
+        return ApiResponse.success_response(
+            "Routes fetched successfully",
+            routes,
+        ).model_dump()
 
     async def forward(self, request_path: str, request: Request):
         route = self.resolve_route(request_path)

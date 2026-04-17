@@ -7,7 +7,11 @@ EXCLUDED_RESPONSE_HEADERS = {
     "transfer-encoding",
     "connection",
 }
-PUBLIC_PATHS = {"/auth-service/auth/login", "/users-service/users/health"}
+PUBLIC_PATHS = {
+    "/auth-service/auth/login",
+    "/auth-service/auth/refresh",
+    "/users-service/users/health",
+}
 ROUTES = [
     RouteDefinition(
         route_id="auth-service",

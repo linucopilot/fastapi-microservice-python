@@ -2,3 +2,11 @@ fastapi==0.115.0
 psycopg[binary]==3.2.1
 python-jose==3.3.0
 uvicorn==0.30.6
+
+
+# ✅ Controller → api/
+# ✅ Service → services/
+# ✅ Repository → repositories/
+# ✅ Entity → models/
+# ✅ DTO → schemas/
+# ✅ Config → core/

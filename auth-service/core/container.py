@@ -13,7 +13,10 @@ def create_app() -> FastAPI:
     auth_service = AuthService(
         auth_repository=auth_repository,
         create_access_token=common_lib.create_access_token,
+        create_refresh_token=common_lib.create_refresh_token,
+        decode_refresh_token=common_lib.decode_refresh_token,
         access_token_expire_minutes=common_lib.ACCESS_TOKEN_EXPIRE_MINUTES,
+        refresh_token_expire_days=common_lib.REFRESH_TOKEN_EXPIRE_DAYS,
     )
 
     app.state.auth_repository = auth_repository

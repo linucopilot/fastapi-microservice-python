@@ -9,6 +9,7 @@ from jose import JWTError, ExpiredSignatureError, jwt
 JWT_SECRET = os.getenv("JWT_SECRET", "secret")
 JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "60"))
+REFRESH_TOKEN_EXPIRE_DAYS = int(os.getenv("REFRESH_TOKEN_EXPIRE_DAYS", "7"))
 
 
 def create_access_token(username: str, roles: list[str]) -> str:
@@ -19,6 +20,18 @@ def create_access_token(username: str, roles: list[str]) -> str:
         "sub": username,
         "roles": roles,
         "exp": expires_at,
+        "token_type": "access",
+    }
+    return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
+
+
+def create_refresh_token(username: str, roles: list[str]) -> str:
+    expires_at = datetime.now(timezone.utc) + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS)
+    payload = {
+        "sub": username,
+        "roles": roles,
+        "exp": expires_at,
+        "token_type": "refresh",
     }
     return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
 
@@ -34,6 +47,24 @@ def decode_access_token(token: str) -> dict[str, Any]:
     subject = payload.get("sub")
     if not subject:
         raise HTTPException(status_code=401, detail="Invalid access token payload")
+    if payload.get("token_type") not in (None, "access"):
+        raise HTTPException(status_code=401, detail="Invalid access token type")
+    return payload
+
+
+def decode_refresh_token(token: str) -> dict[str, Any]:
+    try:
+        payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
+    except ExpiredSignatureError as exc:
+        raise HTTPException(status_code=401, detail="Refresh token has expired") from exc
+    except JWTError as exc:
+        raise HTTPException(status_code=401, detail="Invalid refresh token") from exc
+
+    subject = payload.get("sub")
+    if not subject:
+        raise HTTPException(status_code=401, detail="Invalid refresh token payload")
+    if payload.get("token_type") != "refresh":
+        raise HTTPException(status_code=401, detail="Invalid refresh token type")
     return payload
 
 

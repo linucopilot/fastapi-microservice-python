@@ -13,7 +13,6 @@ class UserListItem(BaseModel):
 
 
 class UserDetail(BaseModel):
-    id: int
     username: str | None = None
     email: str | None = None
     fullName: str | None = None

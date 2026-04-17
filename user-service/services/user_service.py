@@ -1,8 +1,11 @@
 from fastapi import HTTPException
 
-from models.user import UserDetail, UserListItem, UserListResponse
+from core.common import common_lib
 from repositories import UserRepository
-from schemas.user_schemas import UserListRequest, UserRequest
+from schemas.request.user_request import UserListRequest, UserRequest
+from schemas.response.user_response import UserDetail, UserListItem, UserListResponse
+
+ApiResponse = common_lib.ApiResponse
 
 
 class UserService:
@@ -26,10 +29,30 @@ class UserService:
             size=payload.size,
             total=total,
         )
-        return response.model_dump()
+        return ApiResponse.success_response(
+            "Users fetched successfully",
+            response.model_dump(),
+        ).model_dump()
 
     def get_user_by_id(self, payload: UserRequest) -> dict:
         user = self.user_repository.select_user_by_id(payload.user_id)
         if user is None:
             raise HTTPException(status_code=404, detail="User not found")
-        return UserDetail.model_validate(user).model_dump()
+        return ApiResponse.success_response(
+            "User fetched successfully",
+            UserDetail.model_validate(user).model_dump(),
+        ).model_dump()
+
+    def get_current_user_profile(self, current_user: dict) -> dict:
+        username = current_user.get("sub")
+        if not username:
+            raise HTTPException(status_code=401, detail="Invalid access token payload")
+
+        user = self.user_repository.select_user_by_username(username)
+        if user is None:
+            raise HTTPException(status_code=404, detail="Current user not found")
+
+        return ApiResponse.success_response(
+            "Current user fetched successfully",
+            UserDetail.model_validate(user).model_dump(),
+        ).model_dump()

@@ -46,3 +46,9 @@ class UserRepository:
             "UserMapper.selectUserById",
             {"user_id": user_id},
         )
+
+    def select_user_by_username(self, username: str) -> dict | None:
+        return self.session.select_one(
+            "UserMapper.selectUserByUsername",
+            {"username": username},
+        )

@@ -3,16 +3,19 @@ import os
 from fastapi import HTTPException
 from openai import OpenAI
 
+from core.common import common_lib
 from models.chat import ChatResponse
 from schemas.chat import ChatRequest
+
+ApiResponse = common_lib.ApiResponse
 
 
 class ChatService:
     def welcome(self) -> dict:
-        return {
-            "message": "Welcome to chat-service",
-            "service": "chat-service",
-        }
+        return ApiResponse.success_response(
+            "Welcome to chat-service",
+            {"service": "chat-service"},
+        ).model_dump()
 
     def get_client(self) -> OpenAI:
         api_key = os.getenv("OPENAI_API_KEY")
@@ -30,4 +33,7 @@ class ChatService:
             messages=[{"role": "user", "content": payload.message}],
         )
         result = ChatResponse(response=response.choices[0].message.content)
-        return result.model_dump()
+        return ApiResponse.success_response(
+            "Chat completed successfully",
+            result.model_dump(),
+        ).model_dump()

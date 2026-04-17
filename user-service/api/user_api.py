@@ -1,8 +1,11 @@
 from fastapi import APIRouter, Depends
 
+from core.common import common_lib
 from core.dependencies import get_user_service, require_current_user
-from schemas.user_schemas import UserListRequest, UserRequest
+from schemas.request.user_request import UserListRequest, UserRequest
 from services.user_service import UserService
+
+ApiResponse = common_lib.ApiResponse
 
 router = APIRouter(tags=["users"])
 
@@ -24,6 +27,14 @@ def get_user(
     return user_service.get_user_by_id(payload)
 
 
+@router.get("/me")
+def get_current_user_profile(
+    current_user: dict = Depends(require_current_user),
+    user_service: UserService = Depends(get_user_service),
+):
+    return user_service.get_current_user_profile(current_user)
+
+
 @router.get("/health")
 def health():
-    return {"message": "User service is healthy"}
+    return ApiResponse.success_message("User service is healthy").model_dump()

@@ -34,7 +34,7 @@
     </select>
 
     <select id="selectUserById">
-        SELECT id, 
+        SELECT
         username, 
         email, 
         full_name AS "fullName", 
@@ -44,5 +44,18 @@
         enabled
         FROM users
         WHERE id = #{user_id}
+    </select>
+
+    <select id="selectUserByUsername">
+        SELECT
+        username    AS "username",
+        email       As "email",
+        full_name AS "fullName",
+        branch_code AS "branchCode",
+        employee_id AS "employeeId",
+        role        AS "role",
+        enabled     AS "status"
+        FROM users
+        WHERE username = #{username}
     </select>
 </mapper>
