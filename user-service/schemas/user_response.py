@@ -6,7 +6,7 @@ class UserListItem(BaseModel):
     userName: str | None = None
     email: str | None = None
     fullName: str | None = None
-    branchCoode: str | None = None
+    branchCode: str | None = None
     employeeId: str | None = None
     role: str | None = None
     enabled: bool | None = None

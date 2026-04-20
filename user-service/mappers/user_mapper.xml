@@ -5,7 +5,7 @@
         username AS "userName", 
         email, 
         full_name AS "fullName", 
-        branch_code AS "branchCoode", 
+        branch_code AS "branchCode", 
         employee_id AS "employeeId", 
         role, 
         enabled

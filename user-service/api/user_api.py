@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 
 from core.common import common_lib
 from core.dependencies import get_user_service, require_current_user
-from schemas.request.user_request import UserListRequest, UserRequest
+from schemas.user_request import UserListRequest, UserRequest
 from services.user_service import UserService
 
 ApiResponse = common_lib.ApiResponse
