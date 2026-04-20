@@ -7,6 +7,7 @@ from core.config import EXCLUDED_RESPONSE_HEADERS, ROUTES
 from models.route import RouteDefinition, RouteInfo
 
 ApiResponse = common_lib.ApiResponse
+NotFoundError = common_lib.NotFoundError
 
 
 class GatewayService:
@@ -14,7 +15,7 @@ class GatewayService:
         for route in ROUTES:
             if route.matches(path):
                 return route
-        raise HTTPException(status_code=404, detail=f"No gateway route matched '{path}'")
+        raise NotFoundError(f"No gateway route matched '{path}'")
 
     def filter_request_headers(self, request: Request) -> dict[str, str]:
         excluded_headers = {"host", "content-length"}
@@ -37,22 +38,25 @@ class GatewayService:
         request: Request,
         downstream_path: str,
     ):
-        target_url = f"{route.target_uri}{downstream_path}"
-        async with httpx.AsyncClient(timeout=30.0) as client:
-            downstream_response = await client.request(
-                method=request.method,
-                url=target_url,
-                headers=self.filter_request_headers(request),
-                params=dict(request.query_params.multi_items()),
-                content=await request.body(),
-            )
+        try:
+            target_url = f"{route.target_uri}{downstream_path}"
+            async with httpx.AsyncClient(timeout=30.0) as client:
+                downstream_response = await client.request(
+                    method=request.method,
+                    url=target_url,
+                    headers=self.filter_request_headers(request),
+                    params=dict(request.query_params.multi_items()),
+                    content=await request.body(),
+                )
 
-        return Response(
-            content=downstream_response.content,
-            status_code=downstream_response.status_code,
-            headers=self.filter_response_headers(downstream_response.headers),
-            media_type=downstream_response.headers.get("content-type"),
-        )
+            return Response(
+                content=downstream_response.content,
+                status_code=downstream_response.status_code,
+                headers=self.filter_response_headers(downstream_response.headers),
+                media_type=downstream_response.headers.get("content-type"),
+            )
+        except Exception as e:
+            raise common_lib.DatabaseError("Service proxy error") from e
 
     def list_routes(self) -> dict:
         routes = [

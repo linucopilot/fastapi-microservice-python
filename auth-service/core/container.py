@@ -22,4 +22,8 @@ def create_app() -> FastAPI:
     app.state.auth_repository = auth_repository
     app.state.auth_service = auth_service
     app.include_router(auth_router)
+
+    # Add global exception handlers
+    common_lib.add_global_exception_handlers(app)
+
     return app

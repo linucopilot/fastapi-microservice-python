@@ -12,6 +12,8 @@ from .security import (
     extract_bearer_token,
     require_current_user,
 )
+from .exception_handlers import add_global_exception_handlers
+from .exceptions import AuthenticationError, AuthorizationError, ValidationError, NotFoundError, DatabaseError
 
 __all__ = [
     "MapperRegistry",
@@ -30,4 +32,10 @@ __all__ = [
     "decode_refresh_token",
     "extract_bearer_token",
     "require_current_user",
+    "add_global_exception_handlers",
+    "AuthenticationError",
+    "AuthorizationError", 
+    "ValidationError",
+    "NotFoundError",
+    "DatabaseError",
 ]

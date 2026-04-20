@@ -16,4 +16,8 @@ def create_app() -> FastAPI:
     app.state.user_service = user_service
     app.state.security = common_lib
     app.include_router(user_router)
+
+    # Add global exception handlers
+    common_lib.add_global_exception_handlers(app)
+
     return app
